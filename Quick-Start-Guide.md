@@ -2,12 +2,18 @@
 
 This page gets you from zero to your first generated diagram in under 5 minutes.
 
-## Prerequisites
+## 1. Install
+```bash
+pip install paperbanana
+```
 
-- Python 3.10+
-- A Google Gemini API key (free from [Google AI Studio](https://makersuite.google.com/app/apikey))
-
-If you haven't installed yet, see [Installation](Installation).
+Or from source:
+```bash
+git clone https://github.com/llmsresearch/paperbanana.git
+cd paperbanana
+pip install -e ".[google]"
+``` 
+See [Installation](Installation) for more details. It's very easy to set up.
 
 ## Generate Your First Diagram
 
