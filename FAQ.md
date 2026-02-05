@@ -12,11 +12,19 @@ We followed the paper's described methodology as closely as possible. The five-a
 
 **Does it cost money to use?**
 
-No. PaperBanana runs on Google Gemini's free tier. You need a free API key from [Google AI Studio](https://makersuite.google.com/app/apikey). The free tier has rate limits but is sufficient for normal usage.
+No. PaperBanana runs on Google Gemini's free tier. You need a free API key from [Google AI Studio](https://makersuite.google.com/app/apikey). The free tier has rate limits but is sufficient for normal usage. The package itself is MIT licensed and free on PyPI.
 
 **Can I use it for my paper submission?**
 
 Yes. The output is yours. However, we'd recommend treating generated diagrams as a strong starting point rather than final camera-ready figures. Review the output for accuracy and make manual adjustments as needed.
+
+**Is PaperBanana on PyPI?**
+
+Yes. `pip install paperbanana` installs the CLI and Python API. `pip install paperbanana[mcp]` adds MCP server support. See [Installation](Installation) for all options.
+
+**Is the MCP server listed on registries?**
+
+Yes. PaperBanana is published on the [Official MCP Registry](https://registry.modelcontextprotocol.io) and submitted to [mcp.so](https://mcp.so). You can also find it on [PyPI](https://pypi.org/project/paperbanana/).
 
 ## Technical
 
