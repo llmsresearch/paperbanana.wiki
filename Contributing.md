@@ -3,6 +3,10 @@
 The most impactful contribution right now is improving the reference dataset. Output quality scales directly with reference quality, so even a single well-chosen example helps. 
 However, we are open to improving distributions or adding new features. Support is always welcome.
 
+### Try it and report what works / breaks
+
+Install from PyPI (`pip install paperbanana`), generate a few diagrams, and let us know what you find. Even without writing code, reports about output quality on different paper types help us prioritize improvements.
+
 ## Contributing Reference Examples
 
 PaperBanana uses a curated set of methodology diagrams for in-context learning. We need more diverse, high-quality samples across different diagram styles and research domains.
