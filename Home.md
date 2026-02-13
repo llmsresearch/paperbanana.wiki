@@ -15,6 +15,10 @@ Unofficial open-source implementation of [PaperBanana: Automating Academic Illus
 - [Configuration](Configuration)
 - [Evaluation](Evaluation)
 
+## Providers
+
+- [OpenRouter Provider](OpenRouter-Provider) - Use Claude, GPT-4, Llama, and 100+ other models
+
 ## Understanding the Pipeline
 
 - [Architecture Overview](Architecture-Overview)
@@ -27,6 +31,7 @@ Unofficial open-source implementation of [PaperBanana: Automating Academic Illus
 - [Contributing Guide](Contributing)
 - [Adding Reference Examples](Adding-Reference-Examples)
 - [Adding a New Provider](Adding-a-New-Provider)
+- [Research Directions](Research-Directions) - Ideas for improving the architecture
 
 ## Resources
 

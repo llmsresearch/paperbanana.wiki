@@ -1,6 +1,6 @@
 # Contributing to PaperBanana
 
-The most impactful contribution right now is improving the reference dataset. Output quality scales directly with reference quality, so even a single well-chosen example helps. 
+The most impactful contribution right now is improving the reference dataset. Output quality scales directly with reference quality, so even a single well-chosen example helps.
 However, we are open to improving distributions or adding new features. Support is always welcome.
 
 ### Try it and report what works / breaks
@@ -69,7 +69,7 @@ Valid categories: `agent_reasoning`, `vision_perception`, `generative_learning`,
 
 ## Contributing Code
 
-### Setup
+### Development Setup
 
 ```bash
 git clone https://github.com/llmsresearch/paperbanana.git
@@ -77,36 +77,81 @@ cd paperbanana
 pip install -e ".[dev,google]"
 ```
 
-### Running tests
+### Pre-commit Hooks (Recommended)
+
+We use pre-commit hooks to automatically format code before each commit. This prevents CI failures from formatting issues.
+
+**Install pre-commit:**
+
+```bash
+pip install pre-commit
+pre-commit install
+```
+
+**What it does:**
+- Runs `ruff check --fix` to auto-fix linting issues
+- Runs `ruff format` to format code
+
+**Manual run (check all files):**
+
+```bash
+pre-commit run --all-files
+```
+
+If you skip pre-commit setup, CI will still check formatting and may reject PRs with unformatted code.
+
+### Running Tests
 
 ```bash
 pytest tests/ -v
 ```
 
-### Code style
+**With coverage:**
+
+```bash
+pytest tests/ -v --cov=paperbanana --cov-report=html
+open htmlcov/index.html  # View coverage report
+```
+
+### Code Style
 
 We use `ruff` for linting and formatting:
 
 ```bash
-ruff check paperbanana/ tests/ scripts/
-ruff format paperbanana/ tests/ scripts/
+ruff check paperbanana/ mcp_server/ tests/
+ruff format paperbanana/ mcp_server/ tests/
 ```
 
-### Pull request process
+Configuration is in `pyproject.toml`:
+- Line length: 100
+- Target Python: 3.10+
+
+### Pull Request Process
 
 1. Fork the repo and create a branch from `main`
-2. Make your changes with clear, descriptive commit messages
-3. Add or update tests if applicable
-4. Ensure `pytest` and `ruff check` pass
-5. Open a PR with a brief description of what changed and why
+2. Install pre-commit hooks: `pre-commit install`
+3. Make your changes with clear, descriptive commit messages
+4. Add or update tests if applicable
+5. Ensure `pytest` and `ruff check` pass
+6. Open a PR with a brief description of what changed and why
 
-### Areas where code contributions are welcome
+### CI Pipeline
+
+Every PR runs:
+- **Lint**: `ruff check` and `ruff format --check`
+- **Test**: `pytest` on Ubuntu, Windows, macOS × Python 3.10, 3.11, 3.12
+- **Build**: Verifies package builds and installs correctly
+
+All checks must pass before merging.
+
+### Areas Where Code Contributions Are Welcome
 
 - **Provider support**: Adding backends beyond Gemini (OpenAI, Anthropic, local models via Ollama)
 - **Reference set tooling**: Improving the automated extraction pipeline in `scripts/`
 - **Evaluation**: Expanding the VLM-as-Judge evaluation with additional metrics or human correlation studies
 - **MCP server**: Additional tools, better error handling, support for more IDE clients
 - **Documentation**: Usage examples, tutorials, edge case documentation
+- **Architecture improvements**: See [Research Directions](Research-Directions) for ideas
 
 ## Reporting Issues
 

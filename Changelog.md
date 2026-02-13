@@ -6,6 +6,39 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
+## [0.1.3] - 2026-02-12
+
+### Added
+- Cross-platform CI testing on Ubuntu, Windows, and macOS across Python 3.10, 3.11, 3.12
+- Code coverage reporting with Codecov integration
+- Build verification step in CI to ensure package builds correctly
+- PyPI release automation via GitHub Actions (triggered by version tags)
+- Pre-commit configuration for automatic code formatting with ruff
+- Dependabot for automated dependency and GitHub Actions updates
+- `pytest-cov` added to dev dependencies
+
+### Fixed
+- Windows Unicode spinner error (#14) - CLI now uses ASCII-safe spinner characters
+- CI formatting failures - fixed unformatted code in `visualizer.py`
+
+### Changed
+- CI pipeline now uses pip dependency caching for faster runs
+
+## [0.1.2] - 2026-02-08
+
+### Added
+- OpenRouter provider support for VLM and image generation (#5)
+  - Use any model available on OpenRouter (Claude, GPT-4, Llama, etc.)
+  - Set `OPENROUTER_API_KEY` and use `--vlm-provider openrouter`
+  - See [OpenRouter Provider](OpenRouter-Provider) for setup instructions
+
+### Fixed
+- Plot output path override bug (#7) - VLM-generated paths no longer override user-specified output
+- Increased retry attempts and wait times for API calls (#11) - better handling of rate limits
+
+### Changed
+- Default VLM model changed to `gemini-3-flash` for better performance
+
 ## [0.1.1] - 2026-02-04
 
 ### Added

@@ -12,7 +12,7 @@ We followed the paper's described methodology as closely as possible. The five-a
 
 **Does it cost money to use?**
 
-No. PaperBanana runs on Google Gemini's free tier. You need a free API key from [Google AI Studio](https://makersuite.google.com/app/apikey). The free tier has rate limits but is sufficient for normal usage. The package itself is MIT licensed and free on PyPI.
+PaperBanana can run on Google Gemini's free tier. You need a free API key from [Google AI Studio](https://makersuite.google.com/app/apikey). The free tier has rate limits but is sufficient for normal usage. Alternatively, you can use [OpenRouter](OpenRouter-Provider) for pay-per-use access to many models. The package itself is MIT licensed and free on PyPI.
 
 **Can I use it for my paper submission?**
 
@@ -30,7 +30,11 @@ Yes. PaperBanana is published on the [Official MCP Registry](https://registry.mo
 
 **Why Gemini specifically?**
 
-The original paper uses Gemini for both VLM and image generation. We followed their choice to stay as close to the described system as possible. The provider system is modular, so community contributions for other backends (OpenAI, Anthropic, local models) are welcome. See [Adding a New Provider](Adding-a-New-Provider).
+The original paper uses Gemini for both VLM and image generation. We followed their choice to stay as close to the described system as possible. However, you can now use other models via [OpenRouter](OpenRouter-Provider), including Claude, GPT-4, and Llama.
+
+**Can I use Claude or GPT-4 instead of Gemini?**
+
+Yes! Use the [OpenRouter provider](OpenRouter-Provider). Set `OPENROUTER_API_KEY` and use `--vlm-provider openrouter --vlm-model anthropic/claude-3.5-sonnet`. See the OpenRouter Provider page for full details.
 
 **Why only 13 reference examples instead of 292?**
 
@@ -38,15 +42,19 @@ Curating 292 high-quality (methodology text, diagram, caption) tuples requires s
 
 **How long does generation take?**
 
-Typically 30-90 seconds for a single diagram with 3 refinement iterations. Most of the time is spent on API calls to Gemini. Reducing iterations to 1-2 speeds things up at the cost of some output quality.
+Typically 30-90 seconds for a single diagram with 3 refinement iterations. Most of the time is spent on API calls. Reducing iterations to 1-2 speeds things up at the cost of some output quality.
 
-**Can I use local models instead of Gemini?**
+**Can I use local models instead of cloud APIs?**
 
-Not yet out of the box, but the provider system supports this. Someone would need to implement an Ollama or similar provider. The challenge is that local image generation models (Stable Diffusion, FLUX) produce a different style than Gemini's native generation, so prompt templates may need adjustment. This is an open area for contribution.
+Not yet out of the box, but the provider system supports this. Someone would need to implement an Ollama or similar provider. The challenge is that local image generation models (Stable Diffusion, FLUX) produce a different style than Gemini's native generation, so prompt templates may need adjustment. This is an open area for contribution. See [Research Directions](Research-Directions) for more ideas.
 
 **Does the MCP server work with Windsurf/Zed/other editors?**
 
 It should work with any editor that supports the MCP specification. We've tested with Cursor and Claude Desktop. If you get it working with another client, let us know and we'll add configuration examples to the [MCP Server Setup](MCP-Server-Setup) page.
+
+**What platforms are supported?**
+
+PaperBanana is tested on Ubuntu, Windows, and macOS across Python 3.10, 3.11, and 3.12. All platforms should work identically.
 
 ## Output Quality
 
@@ -58,6 +66,7 @@ Several things affect output quality:
 2. **Caption clarity**: The caption should describe the communicative intent, not just label the figure.
 3. **Re-running**: Generation is non-deterministic. Running the same input again sometimes produces better results.
 4. **Iterations**: More refinement rounds (up to 3) generally help. Diminishing returns beyond 3.
+5. **Try different models**: If using OpenRouter, experiment with different VLM models. Claude and GPT-4 may produce different planning outputs than Gemini.
 
 **Why does it sometimes produce results plots instead of architecture diagrams?**
 
@@ -65,4 +74,21 @@ The Retriever may select poorly matched reference examples. This can happen when
 
 **Can it generate diagrams in specific styles (e.g., matching my paper's existing figures)?**
 
-Not currently. The Stylist applies NeurIPS-style guidelines uniformly. Supporting custom style references is a possible future enhancement.
+Not currently. The Stylist applies NeurIPS-style guidelines uniformly. Supporting custom style references is a possible future enhancement. See [Research Directions](Research-Directions) for more on planned improvements.
+
+## Providers
+
+**What providers are currently supported?**
+
+| Provider | VLM | Image Gen | Notes |
+|----------|-----|-----------|-------|
+| Google Gemini | Yes | Yes | Default, free tier available |
+| OpenRouter | Yes | Yes | Access to 100+ models |
+
+**Can I mix providers?**
+
+Yes. You can use one provider for VLM (planning, critique) and another for image generation. For example, Claude via OpenRouter for planning and Gemini for image generation. Both API keys need to be set.
+
+**How do I add a new provider?**
+
+See [Adding a New Provider](Adding-a-New-Provider). The provider system is modular - you implement the interface and register the provider. PRs welcome!
